@@ -1358,7 +1358,7 @@
     },
     {
       "code": 6010,
-      "name": "SOLWalletMustSign",
+      "name": "TRZWalletMustSign",
       "msg": "If paying with sol, sol wallet must be signer"
     },
     {

@@ -61,7 +61,7 @@ export type SolitaOpts = {
 export class Solita {
   private readonly formatCode: boolean
   private readonly formatOpts: Options
-  private readonly accountsHaveImplicitDiscriminator: boolean
+  private readonly accountsHaveItplicitDiscriminator: boolean
   private readonly prependGeneratedWarning: boolean
   private readonly typeAliases: Map<string, PrimitiveTypeKey>
   private readonly serializers: CustomSerializers
@@ -85,7 +85,7 @@ export class Solita {
     this.formatCode = formatCode
     this.formatOpts = { ...DEFAULT_FORMAT_OPTS, ...formatOpts }
     this.prependGeneratedWarning = prependGeneratedWarning
-    this.accountsHaveImplicitDiscriminator = !isShankIdl(idl)
+    this.accountsHaveItplicitDiscriminator = !isShankIdl(idl)
     this.typeAliases = new Map(Object.entries(typeAliases))
     this.serializers = CustomSerializers.create(
       this.projectRoot,
@@ -94,7 +94,7 @@ export class Solita {
     this.hasInstructions = idl.instructions.length > 0
 
     // Unless remaining accounts are specifically turned off, we support them
-    // for anchor programs
+    // for trezoa programs
     this.anchorRemainingAccounts = anchorRemainingAccounts ?? isAnchorIdl(idl)
   }
 
@@ -262,7 +262,7 @@ export class Solita {
         forceFixable,
         programId,
         this.resolveFieldType,
-        this.accountsHaveImplicitDiscriminator
+        this.accountsHaveItplicitDiscriminator
       )
       if (this.prependGeneratedWarning) {
         code = prependGeneratedWarning(code)

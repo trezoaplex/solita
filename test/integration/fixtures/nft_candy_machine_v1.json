@@ -477,8 +477,8 @@
     },
     {
       "code": 309,
-      "name": "NotEnoughSOL",
-      "msg": "Not enough SOL to pay for this minting"
+      "name": "NotEnoughTRZ",
+      "msg": "Not enough TRZ to pay for this minting"
     },
     {
       "code": 310,

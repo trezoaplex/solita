@@ -5,7 +5,7 @@ import { checkIdl } from '../utils/check-idl'
 import accountPaddingJson from './fixtures/feat-account-padding.json'
 import aliasesJson from './fixtures/feat-aliases.json'
 import dataEnumJson from './fixtures/feat-data-enum.json'
-import fixAnchorMapsJson from './fixtures/feat-fix-anchor-maps.json'
+import fixAnchorMapsJson from './fixtures/feat-fix-trezoa-maps.json'
 import mixedEnumsWithCustomTypesJson from './fixtures/feat-mixed-enums+custom-types.json'
 import mixedEnumsJson from './fixtures/feat-mixed-enums.json'
 import tuplesJson from './fixtures/feat-tuples.json'
@@ -59,10 +59,10 @@ import optionalAccountsJson from './fixtures/feat-optional-accounts.json'
   })
 }
 // -----------------
-// feat-fix-anchor-maps
+// feat-fix-trezoa-maps
 // -----------------
 {
-  const label = 'feat-fix-anchor-maps'
+  const label = 'feat-fix-trezoa-maps'
 
   test('renders type correct SDK for ' + label, async (t) => {
     const idl = fixAnchorMapsJson as Idl

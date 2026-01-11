@@ -8,16 +8,16 @@ const { writeFile } = require('fs/promises')
 const {
   rustbinMatch,
   confirmAutoMessageConsole,
-} = require('@metaplex-foundation/rustbin')
+} = require('@trezoaplex-foundation/rustbin')
 const cargoToml = path.join(__dirname, '..', 'programs', 'puppet', 'Cargo.toml')
 
 const generatedIdlDir = path.join(__dirname, '..', 'idl')
 const rootDir = path.join(__dirname, '..', '..', '.crates')
 const rustbinConfig = {
   rootDir,
-  binaryName: 'anchor',
-  binaryCrateName: 'anchor-cli',
-  libName: 'anchor-lang',
+  binaryName: 'trezoa',
+  binaryCrateName: 'trezoa-cli',
+  libName: 'trezoa-lang',
   dryRun: false,
   cargoToml,
 }
@@ -27,13 +27,13 @@ async function main() {
     rustbinConfig,
     confirmAutoMessageConsole
   )
-  const anchor = spawn(anchorExecutable, ['build', '--idl', generatedIdlDir])
+  const trezoa = spawn(anchorExecutable, ['build', '--idl', generatedIdlDir])
     .on('error', (err) => {
       console.error(err)
       // @ts-ignore this err does have a code
       if (err.code === 'ENOENT') {
         console.error(
-          'Ensure that `anchor` is installed and in your path, see:\n  https://project-serum.github.io/anchor/getting-started/installation.html#install-anchor\n'
+          'Ensure that `trezoa` is installed and in your path, see:\n  https://trezoa-serum.github.io/trezoa/getting-started/installation.html#install-trezoa\n'
         )
       }
       process.exit(1)
@@ -50,8 +50,8 @@ async function main() {
       })
     })
 
-  anchor.stdout.on('data', (buf) => console.log(buf.toString('utf8')))
-  anchor.stderr.on('data', (buf) => console.error(buf.toString('utf8')))
+  trezoa.stdout.on('data', (buf) => console.log(buf.toString('utf8')))
+  trezoa.stderr.on('data', (buf) => console.error(buf.toString('utf8')))
 
   async function generateTypeScriptSDK({ programName, programId }) {
     const generatedSDKDir = path.join(

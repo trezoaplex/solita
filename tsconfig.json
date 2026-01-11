@@ -19,10 +19,10 @@
     "incremental": false,
     "types": ["node"],
     "moduleResolution": "node",
-    "noImplicitReturns": true,
+    "noItplicitReturns": true,
     "skipLibCheck": true,
     "resolveJsonModule": true
   },
   "include": ["src", "test"],
-  "exclude": ["test/anchor-examples", "test/integration/output"]
+  "exclude": ["test/trezoa-exatples", "test/integration/output"]
 }

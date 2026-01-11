@@ -1,5 +1,5 @@
 import test from 'tape'
-import { Connection, Transaction } from '@solana/web3.js'
+import { Connection, Transaction } from '@trezoa/web3.js'
 import {
   createInitializeInstruction,
   createUpdateInstruction,
@@ -10,7 +10,7 @@ import {
   assertConfirmedTransaction,
   assertTransactionSummary,
   LOCALHOST,
-} from '@metaplex-foundation/amman'
+} from '@trezoaplex-foundation/amman'
 
 const idl = require('../idl/basic_1.json')
 

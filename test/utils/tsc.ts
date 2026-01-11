@@ -24,7 +24,7 @@ const config = {
     incremental: false,
     types: ['node'],
     moduleResolution: 'node',
-    noImplicitReturns: true,
+    noItplicitReturns: true,
     skipLibCheck: true,
     resolveJsonModule: false,
   },

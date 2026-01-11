@@ -124,7 +124,7 @@ export function accountDiscriminator(name: string): Buffer {
 
 /**
  * Namespace for global instruction function signatures (i.e. functions
- * that aren't namespaced by the state or any of its trait implementations).
+ * that aren't namespaced by the state or any of its trait itplementations).
  */
 export const SIGHASH_GLOBAL_NAMESPACE = 'global'
 

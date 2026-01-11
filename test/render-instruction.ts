@@ -464,7 +464,7 @@ test('ix: empty args one system program account + one optional rent account', as
 })
 
 // -----------------
-// Anchor Remaining Accounts
+// Trezoa Remaining Accounts
 // -----------------
 test('ix: one arg rendering remaining accounts', async (t) => {
   const ix = <IdlInstruction>{

@@ -1,4 +1,4 @@
-import { BEET_PACKAGE } from '@metaplex-foundation/beet'
+import { BEET_PACKAGE } from '@trezoaplex-foundation/beet'
 import test, { Test } from 'tape'
 import { renderAccount } from '../src/render-account'
 import { SerdePackage } from '../src/serdes'
@@ -31,7 +31,7 @@ async function checkRenderedAccount(
     rxs?: RegExp[]
     nonrxs?: RegExp[]
     serializers?: CustomSerializers
-    hasImplicitDiscriminator?: boolean
+    hasItplicitDiscriminator?: boolean
   } = {}
 ) {
   const {
@@ -49,7 +49,7 @@ async function checkRenderedAccount(
     FORCE_FIXABLE_NEVER,
     PROGRAM_ID,
     (_: string) => null,
-    opts.hasImplicitDiscriminator ?? true
+    opts.hasItplicitDiscriminator ?? true
   )
 
   if (logCode) {
@@ -259,7 +259,7 @@ test('accounts: one account with two fields, one has padding attr', async (t) =>
   t.end()
 })
 
-test('accounts: one account with two fields without implicit discriminator, one has padding attr', async (t) => {
+test('accounts: one account with two fields without itplicit discriminator, one has padding attr', async (t) => {
   const account = <IdlAccount>{
     name: 'StructAccountWithPadding',
     type: {
@@ -293,7 +293,7 @@ test('accounts: one account with two fields without implicit discriminator, one 
         /padding\: Array\(3\).fill\(0\),/,
       ],
       nonrxs: [/readonly padding/, /padding\: this\.padding/, /args\.padding/],
-      hasImplicitDiscriminator: false,
+      hasItplicitDiscriminator: false,
     }
   )
   t.end()
@@ -345,7 +345,7 @@ test('accounts: one account with three fields, middle one has padding attr', asy
   t.end()
 })
 
-test('accounts: one account with three fields, middle one has padding attr without implicitDiscriminator', async (t) => {
+test('accounts: one account with three fields, middle one has padding attr without itplicitDiscriminator', async (t) => {
   const account = <IdlAccount>{
     name: 'StructAccountWithPadding',
     type: {
@@ -387,7 +387,7 @@ test('accounts: one account with three fields, middle one has padding attr witho
         /padding\: Array\(5\).fill\(0\),/,
       ],
       nonrxs: [/readonly padding/, /padding\: this\.padding/, /args\.padding/],
-      hasImplicitDiscriminator: false,
+      hasItplicitDiscriminator: false,
     }
   )
   t.end()

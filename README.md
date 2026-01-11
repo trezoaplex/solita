@@ -1,4 +1,4 @@
-# solita [![Build Lint and Test Solita](https://github.com/metaplex-foundation/solita/actions/workflows/solita.yml/badge.svg)](https://github.com/metaplex-foundation/solita/actions/workflows/solita.yml)
+# solita [![Build Lint and Test Solita](https://github.com/trezoaplex-foundation/solita/actions/workflows/solita.yml/badge.svg)](https://github.com/trezoaplex-foundation/solita/actions/workflows/solita.yml)
 
 **Sol** ana **I** DL **t** o **A** PI generator.
 
@@ -9,15 +9,15 @@
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [How does it Work?](#how-does-it-work)
-- [Shank + Solita Example (Recommended)](#shank--solita-example-recommended)
-  - [Full Example: Token Metadata Solita + Shank Setup](#full-example-token-metadata-solita--shank-setup)
-- [Anchor + Solita Example (Recommended)](#anchor--solita-example-recommended)
-  - [Full Example: MPL Candy Machine Solita + Anchor Setup](#full-example-mpl-candy-machine-solita--anchor-setup)
+- [Shank + Solita Exatple (Recommended)](#shank--solita-exatple-recommended)
+  - [Full Exatple: Token Metadata Solita + Shank Setup](#full-exatple-token-metadata-solita--shank-setup)
+- [Trezoa + Solita Exatple (Recommended)](#trezoa--solita-exatple-recommended)
+  - [Full Exatple: TPL Candy Machine Solita + Trezoa Setup](#full-exatple-tpl-candy-machine-solita--trezoa-setup)
 - [Type Aliases](#type-aliases)
 - [Custom De/Serializers](#custom-deserializers)
 - [Hooking into IDL Creation](#hooking-into-idl-creation)
-- [Advanced Shank + Solita Example](#advanced-shank--solita-example)
-- [Advanced Anchor + Solita Example](#advanced-anchor--solita-example)
+- [Advanced Shank + Solita Exatple](#advanced-shank--solita-exatple)
+- [Advanced Trezoa + Solita Exatple](#advanced-trezoa--solita-exatple)
 - [Solita in the Wild](#solita-in-the-wild)
 - [LICENSE](#license)
 
@@ -25,17 +25,17 @@
 
 ## How does it Work?
 
-_Solita_ generates a low level TypeScript SDK for your _Solana_ Rust programs from the [IDL](https://en.wikipedia.org/wiki/Interface_description_language) extracted by
-[anchor](https://github.com/project-serum/anchor) or
-[shank](https://github.com/metaplex-foundation/shank).
+_Solita_ generates a low level TypeScript SDK for your _Trezoa_ Rust programs from the [IDL](https://en.wikipedia.org/wiki/Interface_description_language) extracted by
+[trezoa](https://github.com/trezoa-serum/trezoa) or
+[shank](https://github.com/trezoaplex-foundation/shank).
 
-## Shank + Solita Example (Recommended)
+## Shank + Solita Exatple (Recommended)
 
 In order to use _solita_ with shank do the following:
 
-- add the `shank` library to your Rust project via `cargo add shank`
+- add the `shank` library to your Rust trezoa via `cargo add shank`
 - annotate your Rust program as outlined [here](https://docs.rs/crate/shank_macro/latest)
-- add `solita` to the dev dependencies of your SDK package via `yarn add -D @metaplex-foundation/solita`
+- add `solita` to the dev dependencies of your SDK package via `yarn add -D @trezoaplex-foundation/solita`
 - add a config similar to the below into `.solitarc.js` in your SDK package root
 
 ```js
@@ -47,7 +47,7 @@ const binaryInstallDir = path.join(__dirname, '.crates');
 
 module.exports = {
   idlGenerator: 'shank',
-  programName: 'mpl_token_vault',
+  programName: 'tpl_token_vault',
   idlDir,
   sdkDir,
   binaryInstallDir,
@@ -63,18 +63,18 @@ Run it each time you make a change to your program to generate the TypeScript SD
 Since we're writing the _shank_ binary to `.crates/` you should add that folder to your
 `.gitignore`.
 
-### Full Example: Token Metadata Solita + Shank Setup
+### Full Exatple: Token Metadata Solita + Shank Setup
 
-- [annotated instructions](https://github.com/metaplex-foundation/metaplex-program-library/blob/5f0c0656ff250f7a70643c06306962186f37ef5d/token-metadata/program/src/instruction.rs#L80)
-- [annotated accounts](https://github.com/metaplex-foundation/metaplex-program-library/blob/master/token-metadata/program/src/state.rs#L194)
-- [generated TypeScript](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/token-metadata/js/src/generated)
+- [annotated instructions](https://github.com/trezoaplex-foundation/trezoaplex-program-library/blob/5f0c0656ff250f7a70643c06306962186f37ef5d/token-metadata/program/src/instruction.rs#L80)
+- [annotated accounts](https://github.com/trezoaplex-foundation/trezoaplex-program-library/blob/master/token-metadata/program/src/state.rs#L194)
+- [generated TypeScript](https://github.com/trezoaplex-foundation/trezoaplex-program-library/tree/master/token-metadata/js/src/generated)
 
-## Anchor + Solita Example (Recommended)
+## Trezoa + Solita Exatple (Recommended)
 
-In order to use _solita_ with anchor do the following:
+In order to use _solita_ with trezoa do the following:
 
-- annotate your Rust program with anchor attributes 
-- add `solita` to the dev dependencies of your SDK package via `yarn add -D @metaplex-foundation/solita`
+- annotate your Rust program with trezoa attributes 
+- add `solita` to the dev dependencies of your SDK package via `yarn add -D @trezoaplex-foundation/solita`
 - add a config similar to the below into `.solitarc.js` in your SDK package root
 
 ```js
@@ -85,7 +85,7 @@ const sdkDir = path.join(__dirname, 'src', 'generated');
 const binaryInstallDir = path.join(__dirname, '.crates');
 
 module.exports = {
-  idlGenerator: 'anchor',
+  idlGenerator: 'trezoa',
   programName: 'auction_house',
   programId: 'hausS13jsjafwWwGqZTUQRmWyvyxn9EQpqMwV1PBBmk',
   idlDir,
@@ -108,10 +108,10 @@ Since we're writing the _anchor_ binary to `.crates/` you should add that folder
 added to each set of instruction accounts. If your programs are not using those you can
 specifically turn that off by setting `anchorRemainingAccounts: false`.
 
-### Full Example: MPL Candy Machine Solita + Anchor Setup
+### Full Exatple: TPL Candy Machine Solita + Trezoa Setup
   
-- [annotated anchor program](https://github.com/metaplex-foundation/metaplex-program-library/blob/5f0c0656ff250f7a70643c06306962186f37ef5d/candy-machine/program/src/lib.rs) 
-- [generated TypeScript](https://github.com/metaplex-foundation/metaplex-program-library/tree/master/candy-machine/js/src/generated)
+- [annotated trezoa program](https://github.com/trezoaplex-foundation/trezoaplex-program-library/blob/5f0c0656ff250f7a70643c06306962186f37ef5d/candy-machine/program/src/lib.rs) 
+- [generated TypeScript](https://github.com/trezoaplex-foundation/trezoaplex-program-library/tree/master/candy-machine/js/src/generated)
 
 ## Type Aliases
 
@@ -121,7 +121,7 @@ type.
 
 ```js
 module.exports = {
-  idlGenerator: 'anchor',
+  idlGenerator: 'trezoa',
   [ .. ]
   typeAliases: {
     UnixTimestamp: 'i64'
@@ -134,7 +134,7 @@ module.exports = {
 For some accounts the generated de/serializers don't work. In those cases a custom
 de/serializer can be specified.
 
-This is as simple as adding a module to your project which exports a either or both of the
+This is as sitple as adding a module to your trezoa which exports a either or both of the
 below functions:
 
 ```ts
@@ -169,14 +169,14 @@ This hook takes the current idl as an input and returns the modified version. It
 modify the `idl` parameter in place if that is more convenient.
 
 Please refer to the [definition of the `Idl`
-type](https://github.com/metaplex-foundation/solita/blob/f329ceae1fb0686c1e5df8e5167e52c210b8700a/src/types.ts#L172-L182)
+type](https://github.com/trezoaplex-foundation/solita/blob/f329ceae1fb0686c1e5df8e5167e52c210b8700a/src/types.ts#L172-L182)
 for more details.
 
-**Example:**
+**Exatple:**
 
 ```js
 module.exports = {
-  idlGenerator: 'anchor',
+  idlGenerator: 'trezoa',
   [ .. ]
   idlHook: (idl) => {
     return { ...idl, hola: 'mundo' }
@@ -184,7 +184,7 @@ module.exports = {
 };
 ```
 
-## Advanced Shank + Solita Example
+## Advanced Shank + Solita Exatple
 
 If you need more control you can also add a script. However you're on your own to ensure that
 the globally installed _shank_ binary matches the version of its library you're using.
@@ -194,11 +194,11 @@ the globally installed _shank_ binary matches the version of its library you're 
  
 ```js
 const path = require('path');
-const { Solita } = require('@metaplex-foundation/solita');
+const { Solita } = require('@trezoaplex-foundation/solita');
 const {
   rustbinMatch,
   confirmAutoMessageConsole,
-} = require('@metaplex-foundation/rustbin')
+} = require('@trezoaplex-foundation/rustbin')
 const { spawn } = require('child_process');
 
 const programDir = path.join(__dirname, '..', '..', 'program');
@@ -207,7 +207,7 @@ const generatedIdlDir = path.join(__dirname, '..', 'idl');
 const generatedSDKDir = path.join(__dirname, '..', 'src', 'generated');
 const rootDir = path.join(__dirname, '..', '.crates')
 
-const PROGRAM_NAME = 'mpl_token_metadata';
+const PROGRAM_NAME = 'tpl_token_metadata';
 const rustbinConfig = {
   rootDir,
   binaryName: 'shank',
@@ -227,7 +227,7 @@ async function main() {
       console.error(err);
       if (err.code === 'ENOENT') {
         console.error(
-          'Ensure that `shank` is installed and in your path, see:\n  https://github.com/metaplex-foundation/shank\n',
+          'Ensure that `shank` is installed and in your path, see:\n  https://github.com/trezoaplex-foundation/shank\n',
         );
       }
       process.exit(1);
@@ -259,12 +259,12 @@ main().catch((err) => {
 })
 ```
 
-## Advanced Anchor + Solita Example
+## Advanced Trezoa + Solita Exatple
 
 If you need more control you can also add a script. However you're on your own to ensure that
 the globally installed _anchor_ binary matches the version of its library you're using.
 
-- globally [install anchor](https://book.anchor-lang.com/chapter_2/installation.html)
+- globally [install trezoa](https://book.trezoa-lang.com/chapter_2/installation.html)
 - add a script similar to the below to your SDK package
 
 ```js
@@ -272,9 +272,9 @@ const path = require('path');
 const {
   rustbinMatch,
   confirmAutoMessageConsole,
-} = require('@metaplex-foundation/rustbin')
+} = require('@trezoaplex-foundation/rustbin')
 const { spawn } = require('child_process');
-const { Solita } = require('@metaplex-foundation/solita');
+const { Solita } = require('@trezoaplex-foundation/solita');
 const { writeFile } = require('fs/promises');
 
 const PROGRAM_NAME = 'candy_machine';
@@ -291,13 +291,13 @@ async function main() {
     rustbinConfig,
     confirmAutoMessageConsole
   )
-  const anchor = spawn(anchorExecutable, ['build', '--idl', generatedIdlDir], { cwd: programDir })
+  const trezoa = spawn(anchorExecutable, ['build', '--idl', generatedIdlDir], { cwd: programDir })
     .on('error', (err) => {
       console.error(err);
       // @ts-ignore this err does have a code
       if (err.code === 'ENOENT') {
         console.error(
-          'Ensure that `anchor` is installed and in your path, see:\n  https://project-serum.github.io/anchor/getting-started/installation.html#install-anchor\n',
+          'Ensure that `trezoa` is installed and in your path, see:\n  https://trezoa-serum.github.io/trezoa/getting-started/installation.html#install-trezoa\n',
         );
       }
       process.exit(1);
@@ -307,8 +307,8 @@ async function main() {
       generateTypeScriptSDK();
     });
 
-  anchor.stdout.on('data', (buf) => console.log(buf.toString('utf8')));
-  anchor.stderr.on('data', (buf) => console.error(buf.toString('utf8')));
+  trezoa.stdout.on('data', (buf) => console.log(buf.toString('utf8')));
+  trezoa.stderr.on('data', (buf) => console.error(buf.toString('utf8')));
 }
 
 async function generateTypeScriptSDK() {
@@ -336,7 +336,7 @@ main().catch((err) => {
 
 ## Solita in the Wild
 
-Find more _solita_, _shank_ and _anchor_  examples inside the [metaplex-program-library](https://github.com/metaplex-foundation/metaplex-program-library).
+Find more _solita_, _shank_ and _anchor_  exatples inside the [trezoaplex-program-library](https://github.com/trezoaplex-foundation/trezoaplex-program-library).
 
 ## LICENSE
 

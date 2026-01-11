@@ -1,5 +1,5 @@
 use anchor_lang::program;
-use anchor_lang::{declare_id, prelude::*, solana_program::entrypoint::ProgramResult};
+use anchor_lang::{declare_id, prelude::*, trezoa_program::entrypoint::ProgramResult};
 
 declare_id!("CwrqeMj2U8tFr1Rhkgwc84tpAsqbt9pTt2a4taoTADPr");
 

@@ -48,7 +48,7 @@ class AccountRenderer {
   constructor(
     private readonly account: IdlAccount,
     private readonly fullFileDir: PathLike,
-    private readonly hasImplicitDiscriminator: boolean,
+    private readonly hasItplicitDiscriminator: boolean,
     private readonly resolveFieldType: ResolveFieldType,
     private readonly programId: string,
     private readonly typeMapper: TypeMapper,
@@ -191,7 +191,7 @@ export type ${this.accountDataArgsTypeName} = {
 
   private renderByteSizeMethods() {
     if (this.typeMapper.usedFixableSerde) {
-      const byteSizeValue = this.hasImplicitDiscriminator
+      const byteSizeValue = this.hasItplicitDiscriminator
         ? `{
       accountDiscriminator: ${this.accountDiscriminatorName},
       ...instance,
@@ -271,7 +271,7 @@ export type ${this.accountDataArgsTypeName} = {
   // AccountData class
   // -----------------
   private renderAccountDiscriminatorVar() {
-    if (!this.hasImplicitDiscriminator) return ''
+    if (!this.hasItplicitDiscriminator) return ''
 
     const accountDisc = JSON.stringify(
       Array.from(accountDiscriminator(this.account.name))
@@ -282,7 +282,7 @@ export type ${this.accountDataArgsTypeName} = {
 
   private renderSerializeValue() {
     const serializeValues = []
-    if (this.hasImplicitDiscriminator) {
+    if (this.hasItplicitDiscriminator) {
       serializeValues.push(
         `accountDiscriminator: ${this.accountDiscriminatorName}`
       )
@@ -325,7 +325,7 @@ ${accountDiscriminatorVar};
  * @category Accounts
  * @category generated
  */
-export class ${this.accountDataClassName} implements ${this.accountDataArgsTypeName} {
+export class ${this.accountDataClassName} itplements ${this.accountDataArgsTypeName} {
   private constructor(
     ${constructorArgs}
   ) {}
@@ -420,7 +420,7 @@ export class ${this.accountDataClassName} implements ${this.accountDataArgsTypeN
     let discriminatorField: TypeMappedSerdeField | undefined
     let discriminatorType: string | undefined
 
-    if (this.hasImplicitDiscriminator) {
+    if (this.hasItplicitDiscriminator) {
       discriminatorName = 'accountDiscriminator'
       discriminatorField = this.typeMapper.mapSerdeField(
         anchorDiscriminatorField('accountDiscriminator')
@@ -485,7 +485,7 @@ export function renderAccount(
   forceFixable: ForceFixable,
   programId: string,
   resolveFieldType: ResolveFieldType,
-  hasImplicitDiscriminator: boolean
+  hasItplicitDiscriminator: boolean
 ) {
   const typeMapper = new TypeMapper(
     accountFilesByType,
@@ -496,7 +496,7 @@ export function renderAccount(
   const renderer = new AccountRenderer(
     account,
     fullFileDir,
-    hasImplicitDiscriminator,
+    hasItplicitDiscriminator,
     resolveFieldType,
     programId,
     typeMapper,

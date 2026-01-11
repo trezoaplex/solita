@@ -343,7 +343,7 @@ test('type-mapper: type extensions - publicKey', (t) => {
 
   tm.clearUsages()
   const serde = tm.mapSerde('publicKey')
-  t.equal(serde, 'beetSolana.publicKey', 'publicKey serde')
+  t.equal(serde, 'beetTrezoa.publicKey', 'publicKey serde')
   spok(t, Array.from(tm.serdePackagesUsed), {
     $topic: 'serdePackagesUsed',
     ...[BEET_SOLANA_PACKAGE],
@@ -374,7 +374,7 @@ test('type-mapper: composite with type extensions - publicKey', (t) => {
   const serde = tm.mapSerde(type)
   t.equal(
     serde,
-    'beet.coption(beetSolana.publicKey)',
+    'beet.coption(beetTrezoa.publicKey)',
     'option<publicKey> serde'
   )
   spok(t, Array.from(tm.serdePackagesUsed), {
@@ -429,7 +429,7 @@ test('type-mapper: composite types multilevel - option<option<publicKey>>', (t) 
 
   tm.clearUsages()
   const serde = tm.mapSerde(type)
-  t.equal(serde, 'beet.coption(beet.coption(beetSolana.publicKey))')
+  t.equal(serde, 'beet.coption(beet.coption(beetTrezoa.publicKey))')
   spok(t, Array.from(tm.serdePackagesUsed), {
     $topic: 'serdePackagesUsed',
     ...[BEET_SOLANA_PACKAGE, BEET_PACKAGE],
@@ -531,7 +531,7 @@ test('type-mapper: serde fields', (t) => {
     spok(t, mappedFields, [
       {
         name: 'optionPublicKey',
-        type: 'beet.coption(beetSolana.publicKey)',
+        type: 'beet.coption(beetTrezoa.publicKey)',
       },
     ])
 
@@ -558,7 +558,7 @@ test('type-mapper: serde fields', (t) => {
       { name: 'u16', type: 'beet.u16' },
       {
         name: 'optionPublicKey',
-        type: 'beet.coption(beetSolana.publicKey)',
+        type: 'beet.coption(beetTrezoa.publicKey)',
       },
       {
         name: 'configData',
@@ -603,9 +603,9 @@ test('type-mapper: imports for serde packages used ', (t) => {
     }
     const imports = tm.importsUsed(SOME_FILE_DIR)
     spok(t, imports, [
-      `import * as web3 from '@solana/web3.js';`,
-      `import * as beet from '@metaplex-foundation/beet';`,
-      `import * as beetSolana from '@metaplex-foundation/beet-solana';`,
+      `import * as web3 from '@trezoa/web3.js';`,
+      `import * as beet from '@trezoaplex-foundation/beet';`,
+      `import * as beetTrezoa from '@trezoaplex-foundation/beet-trezoa';`,
     ])
   }
 
@@ -618,7 +618,7 @@ test('type-mapper: imports for serde packages used ', (t) => {
       tm.serdePackagesUsed.add(pack)
     }
     const imports = tm.importsUsed(SOME_FILE_DIR)
-    spok(t, imports, [`import * as beet from '@metaplex-foundation/beet';`])
+    spok(t, imports, [`import * as beet from '@trezoaplex-foundation/beet';`])
   }
   t.end()
 })

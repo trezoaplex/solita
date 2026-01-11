@@ -2,7 +2,7 @@ import {
   BeetTypeMapKey,
   numbersTypeMap,
   NumbersTypeMapKey,
-} from '@metaplex-foundation/beet'
+} from '@trezoaplex-foundation/beet'
 import {
   IdlFieldsType,
   IdlDefinedTypeDefinition,
@@ -19,7 +19,7 @@ import { logWarn } from './utils'
 const mapRx = /^(Hash|BTree)Map<([^,\s]+)\s?,([^>\s]+)\s?>/
 
 /**
- * When anchor doesn't understand a type it just assumes it is a user defined one.
+ * When trezoa doesn't understand a type it just assumes it is a user defined one.
  * This includes HashMaps and BTreeMaps. However it doesn't check if that type
  * is actually defined somewhere.
  * Thus we end up with invalid types here like `HashMap<String,DataItem>` which
@@ -88,7 +88,7 @@ function resolveType(ts: string): IdlType {
       if (numbersTypeMap[tslower as NumbersTypeMapKey] != null) {
         return tslower as NumbersTypeMapKey
       }
-      // For now only supporting primitive key/val types when fixing anchor types
+      // For now only supporting primitive key/val types when fixing trezoa types
       // if the above doesn't match, then we assume it is a user defined type
       return { defined: ts }
   }

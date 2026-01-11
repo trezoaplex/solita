@@ -1,6 +1,6 @@
 {
   "version": "1.2.5",
-  "name": "mpl_token_metadata",
+  "name": "tpl_token_metadata",
   "instructions": [
     {
       "name": "CreateMetadataAccount",
@@ -2693,7 +2693,7 @@
     },
     {
       "code": 65,
-      "name": "ReservationNotComplete",
+      "name": "ReservationNotCotplete",
       "msg": "The reservation has only been partially alotted"
     },
     {

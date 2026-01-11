@@ -6,7 +6,7 @@ const sdkDir = path.join(__dirname, 'src', 'generated')
 const binaryInstallDir = path.join(__dirname, '..', '.crates')
 
 module.exports = {
-  idlGenerator: 'anchor',
+  idlGenerator: 'trezoa',
   programName: 'basic_1',
   programId: 'Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS',
   idlDir,

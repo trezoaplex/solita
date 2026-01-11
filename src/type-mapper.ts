@@ -36,11 +36,11 @@ import {
   BEET_PACKAGE,
   SupportedTypeDefinition,
   supportedTypeMap as beetSupportedTypeMap,
-} from '@metaplex-foundation/beet'
+} from '@trezoaplex-foundation/beet'
 import {
-  BeetSolanaTypeMapKey,
-  supportedTypeMap as beetSolanaSupportedTypeMap,
-} from '@metaplex-foundation/beet-solana'
+  BeetTrezoaTypeMapKey,
+  supportedTypeMap as beetTrezoaSupportedTypeMap,
+} from '@trezoaplex-foundation/beet-trezoa'
 import {
   assertKnownSerdePackage,
   SerdePackage,
@@ -549,7 +549,7 @@ export class TypeMapper {
   assertBeetSupported(
     serde: IdlType,
     context: string
-  ): asserts serde is BeetTypeMapKey | BeetSolanaTypeMapKey {
+  ): asserts serde is BeetTypeMapKey | BeetTrezoaTypeMapKey {
     assert(
       this.primaryTypeMap[serde as keyof PrimaryTypeMap] != null,
       `Types to ${context} need to be supported by Beet, ${serde} is not`
@@ -567,6 +567,6 @@ export class TypeMapper {
 
   static defaultPrimaryTypeMap: PrimaryTypeMap = {
     ...beetSupportedTypeMap,
-    ...beetSolanaSupportedTypeMap,
+    ...beetTrezoaSupportedTypeMap,
   }
 }

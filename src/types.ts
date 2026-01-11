@@ -1,4 +1,4 @@
-// Currently a limited version of the types found inside https://github.com/project-serum/anchor/blob/master/ts/src/idl.ts
+// Currently a limited version of the types found inside https://github.com/trezoa-serum/trezoa/blob/master/ts/src/idl.ts
 // Will be extended to include the full spec eventually. At this point only cases actually encountered in contracts were
 // addressed
 
@@ -8,11 +8,11 @@ import {
   numbersTypeMap,
   NumbersTypeMapKey,
   SupportedTypeDefinition,
-} from '@metaplex-foundation/beet'
+} from '@trezoaplex-foundation/beet'
 import {
-  BeetSolanaExports,
-  BeetSolanaTypeMapKey,
-} from '@metaplex-foundation/beet-solana'
+  BeetTrezoaExports,
+  BeetTrezoaTypeMapKey,
+} from '@trezoaplex-foundation/beet-trezoa'
 import { SerdePackage } from './serdes'
 import { strict as assert } from 'assert'
 
@@ -22,7 +22,7 @@ import { strict as assert } from 'assert'
 export type TypeAliases = Record<string, PrimitiveTypeKey>
 /**
  * Key: account name for which to customize de/serializer
- * Value: path to module from project root providing `serialize` and/or
+ * Value: path to module from trezoa root providing `serialize` and/or
  *        `deserialize` methods
  */
 export type Serializers = Record<string, string>
@@ -204,7 +204,7 @@ export type Idl = {
   }
 }
 
-export type IdlOrigin = 'shank' | 'anchor'
+export type IdlOrigin = 'shank' | 'trezoa'
 
 // -----------------
 // Shank Idl Extensions
@@ -228,9 +228,9 @@ export type ShankMetadata = Idl['metadata'] & { origin: 'shank' }
 // -----------------
 // De/Serializers + Extensions
 // -----------------
-export type PrimitiveTypeKey = BeetTypeMapKey | BeetSolanaTypeMapKey
+export type PrimitiveTypeKey = BeetTypeMapKey | BeetTrezoaTypeMapKey
 export type PrimaryType = SupportedTypeDefinition & {
-  beet: BeetExports | BeetSolanaExports
+  beet: BeetExports | BeetTrezoaExports
 }
 export type PrimaryTypeMap = Record<PrimitiveTypeKey, PrimaryType>
 export type ProcessedSerde = {
@@ -464,12 +464,12 @@ export function isPrimitiveType(ty: IdlType): ty is PrimitiveType {
 // -----------------
 // Packages
 // -----------------
-export const BEET_PACKAGE = '@metaplex-foundation/beet'
-export const BEET_SOLANA_PACKAGE = '@metaplex-foundation/beet-solana'
-export const SOLANA_WEB3_PACKAGE = '@solana/web3.js'
-export const SOLANA_SPL_TOKEN_PACKAGE = '@solana/spl-token'
+export const BEET_PACKAGE = '@trezoaplex-foundation/beet'
+export const BEET_SOLANA_PACKAGE = '@trezoaplex-foundation/beet-trezoa'
+export const SOLANA_WEB3_PACKAGE = '@trezoa/web3.js'
+export const SOLANA_SPL_TOKEN_PACKAGE = '@trezoa/tpl-token'
 export const BEET_EXPORT_NAME = 'beet'
-export const BEET_SOLANA_EXPORT_NAME = 'beetSolana'
+export const BEET_SOLANA_EXPORT_NAME = 'beetTrezoa'
 export const SOLANA_WEB3_EXPORT_NAME = 'web3'
 export const SOLANA_SPL_TOKEN_EXPORT_NAME = 'splToken'
 

@@ -1,4 +1,4 @@
-import { RustbinConfig } from '@metaplex-foundation/rustbin'
+import { RustbinConfig } from '@trezoaplex-foundation/rustbin'
 import { Idl, Serializers, TypeAliases } from '../types'
 export { RustbinConfig }
 
@@ -17,7 +17,7 @@ export type SolitaConfigBase = {
 }
 
 export type SolitaConfigAnchor = SolitaConfigBase & {
-  idlGenerator: 'anchor'
+  idlGenerator: 'trezoa'
   programId: string
   anchorRemainingAccounts?: boolean
 }
@@ -36,7 +36,7 @@ export type SolitaHandlerResult = { exitCode: number; errorMsg?: string }
 export function isSolitaConfigAnchor(
   config: SolitaConfig
 ): config is SolitaConfigAnchor {
-  return config.idlGenerator === 'anchor'
+  return config.idlGenerator === 'trezoa'
 }
 
 export function isSolitaConfigShank(

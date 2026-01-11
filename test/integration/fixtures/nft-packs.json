@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "name": "mpl_nft_packs",
+  "name": "tpl_nft_packs",
   "instructions": [
     {
       "name": "InitPack",
@@ -129,7 +129,7 @@
           "name": "tokenProgram",
           "isMut": false,
           "isSigner": false,
-          "desc": "SPL Token program"
+          "desc": "TPL Token program"
         }
       ],
       "args": [
@@ -210,7 +210,7 @@
           "name": "tokenProgram",
           "isMut": false,
           "isSigner": false,
-          "desc": "SPL Token program"
+          "desc": "TPL Token program"
         }
       ],
       "args": [],
@@ -276,7 +276,7 @@
           "name": "clock",
           "isMut": false,
           "isSigner": false,
-          "desc": "Solana Clock"
+          "desc": "Trezoa Clock"
         }
       ],
       "args": [],
@@ -366,13 +366,13 @@
           "name": "tokenMetadataProgram",
           "isMut": false,
           "isSigner": false,
-          "desc": "Metaplex Token Metadata Program"
+          "desc": "Trezoaplex Token Metadata Program"
         },
         {
           "name": "tokenProgram",
           "isMut": false,
           "isSigner": false,
-          "desc": "SPL Token program"
+          "desc": "TPL Token program"
         },
         {
           "name": "systemProgram",
@@ -492,7 +492,7 @@
           "name": "tokenProgram",
           "isMut": false,
           "isSigner": false,
-          "desc": "SPL Token program"
+          "desc": "TPL Token program"
         }
       ],
       "args": [],
@@ -607,13 +607,13 @@
           "name": "recentSlothashes",
           "isMut": false,
           "isSigner": false,
-          "desc": "Solana Slot Hashes"
+          "desc": "Trezoa Slot Hashes"
         },
         {
           "name": "clock",
           "isMut": false,
           "isSigner": false,
-          "desc": "Solana Clock"
+          "desc": "Trezoa Clock"
         },
         {
           "name": "rent",
@@ -1178,13 +1178,13 @@
     },
     {
       "code": 10,
-      "name": "ProvingPackProcessCompleted",
-      "msg": "Proving process for this pack is completed"
+      "name": "ProvingPackProcessCotpleted",
+      "msg": "Proving process for this pack is cotpleted"
     },
     {
       "code": 11,
-      "name": "ProvingVoucherProcessCompleted",
-      "msg": "Proving process for this voucher is completed"
+      "name": "ProvingVoucherProcessCotpleted",
+      "msg": "Proving process for this voucher is cotpleted"
     },
     {
       "code": 12,

@@ -1,11 +1,11 @@
 import test from 'tape'
-import { Connection, PublicKey, Transaction } from '@solana/web3.js'
+import { Connection, PublicKey, Transaction } from '@trezoa/web3.js'
 import {
   Amman,
   assertConfirmedTransaction,
   assertTransactionSummary,
   LOCALHOST,
-} from '@metaplex-foundation/amman'
+} from '@trezoaplex-foundation/amman'
 import {
   createInitializeInstruction,
   createPullStringsInstruction,

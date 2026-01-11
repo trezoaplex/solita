@@ -4,12 +4,12 @@ import { Idl } from '../../src/solita'
 import test from 'tape'
 import { checkIdl } from '../utils/check-idl'
 
-import anchorOptional from './fixtures/anchor-optional.json'
-import auctionHouseAnchor24Json from './fixtures/auction_house-1.1.4-anchor-0.24.2.json'
+import anchorOptional from './fixtures/trezoa-optional.json'
+import auctionHouseAnchor24Json from './fixtures/auction_house-1.1.4-trezoa-0.24.2.json'
 import auctionHouseJson from './fixtures/auction_house.json'
 import fanoutJson from './fixtures/fanout.json'
 import gumdropJson from './fixtures/gumdrop.json'
-import tokenMetadataJson from './fixtures/mpl_token_metadata.json'
+import tokenMetadataJson from './fixtures/tpl_token_metadata.json'
 import candyMachineV1Json from './fixtures/nft_candy_machine_v1.json'
 import nftPacksJson from './fixtures/nft-packs.json'
 import shankTicTacToeJson from './fixtures/shank_tictactoe.json'
@@ -18,10 +18,10 @@ import shankTokenVaultJson from './fixtures/shank_token_vault.json'
 
 
 // -----------------
-// anchor-optional
+// trezoa-optional
 // -----------------
 {
-  const label = 'anchor-optional'
+  const label = 'trezoa-optional'
 
   test('renders type correct SDK for ' + label, async (t) => {
     const idl = anchorOptional as Idl
@@ -32,10 +32,10 @@ import shankTokenVaultJson from './fixtures/shank_token_vault.json'
   })
 }
 // -----------------
-// ah-1.1.4-anchor-0.24.2
+// ah-1.1.4-trezoa-0.24.2
 // -----------------
 {
-  const label = 'ah-1.1.4-anchor-0.24.2'
+  const label = 'ah-1.1.4-trezoa-0.24.2'
 
   test('renders type correct SDK for ' + label, async (t) => {
     const idl = auctionHouseAnchor24Json as Idl
@@ -92,10 +92,10 @@ import shankTokenVaultJson from './fixtures/shank_token_vault.json'
   })
 }
 // -----------------
-// mpl_token_metadata
+// tpl_token_metadata
 // -----------------
 {
-  const label = 'mpl_token_metadata'
+  const label = 'tpl_token_metadata'
 
   test('renders type correct SDK for ' + label, async (t) => {
     const idl = tokenMetadataJson as Idl

@@ -3,7 +3,7 @@ import {
   RustbinConfig,
   RustbinMatchReturn,
   ConfirmInstallArgs,
-} from '@metaplex-foundation/rustbin'
+} from '@trezoaplex-foundation/rustbin'
 import { spawn, SpawnOptionsWithoutStdio } from 'child_process'
 import {
   SolitaConfig,
@@ -33,9 +33,9 @@ export function handleAnchor(
   }
   const rustbinConfig: RustbinConfig = {
     rootDir: binaryInstallDir,
-    binaryName: 'anchor',
-    binaryCrateName: 'anchor-cli',
-    libName: 'anchor-lang',
+    binaryName: 'trezoa',
+    binaryCrateName: 'trezoa-cli',
+    libName: 'trezoa-lang',
     cargoToml: path.join(programDir, 'Cargo.toml'),
     dryRun: false,
     ...config.rustbin,
@@ -110,7 +110,7 @@ async function handle(
       .on('exit', async (exitCode) => {
         exitCode ??= 0
 
-        logDebug(`${tool} completed with code ${exitCode}`)
+        logDebug(`${tool} cotpleted with code ${exitCode}`)
         if (exitCode == 0) {
           logInfo(
             'IDL written to: %s',
